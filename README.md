@@ -1,11 +1,10 @@
-<h1>
-  <img src="HeapMetrics/icon.png" width="48" align="center" alt="HeapMetrics Logo">
-  Heap<i>Metrics</i>
-</h1>
+<h1><img src="HeapMetrics/icon.png" width="48" align="center" alt="HeapMetrics logo"> Heap<i>Metrics</i></h1>
 
-### Heap volume analysis in QGIS | Cut, fill and net volume from aligned elevation rasters and polygon boundaries.
+### Heap volume analysis in QGIS
 
-HeapMetrics is a desktop QGIS plugin for cut, fill and net volme estimates related to stockpile and earthwork measurement. It compares a heap surface DEM against a reference base DEM within user-selected footprints, reports individual and aggregate volumes, and produces spatial and tabular outputs for review. The workflow runs locally without a server or basemap service and does not modify the source datasets.
+Cut, fill and net volume estimation from elevation rasters (DEMs) and polygon boundaries.
+
+HeapMetrics is a desktop QGIS plugin for stockpile and earthwork measurement. It compares a heap surface DEM against a reference base DEM within user-selected footprints, reports individual and aggregate volumes, and produces spatial and tabular outputs for review. The workflow runs locally without a server or basemap service and does not modify the source datasets.
 
 ## Application Preview
 
@@ -232,7 +231,6 @@ Exported individual results match across these selections. Ten consecutive same-
 Each selection includes CSV statistics, GeoTIFF, GeoPackage, JSON, HTML, PDF and a processing log.
 
 - [Independent numerical validation](results/numerical_validation/validation_summary.md): earlier uploaded reference and plugin rasters independently compared; zero mask mismatches and zero residuals.
-- [Repeated-run results](results/numerical_validation/repeated_run_results.csv) and [summary](results/numerical_validation/reproducibility_summary.txt): aggregate CSV comparisons.
 
 ## 5. Testing and development
 
@@ -301,13 +299,18 @@ The processing log records validation, transformations, window and mask counts, 
 
 ## 8. Other code projects
 
-<!-- TODO before submission: add real repository links and a short description of personal contributions. Do not publish this placeholder as a completed requirement. -->
+### [Tea Garden Health Analyzer](https://github.com/notgivingadam/tea-garden-health-analyzer)
 
-- ### Tea Garden Health Analyzer (https://github.com/notgivingadam/tea-garden-health-analyzer)
-  – Geospatial Analytics Platform: Developed an interactive web application using Sentinel-2 imagery and spectral indices to assess and visualize vegetation health, water stress and soil conditions across tea plantations.
-- ### SkyNoid Cloud – Humanoid Robot Interaction Platform (https://github.com/notgivingadam/skynoid-cloud): 
-- Developed a Python-based FastAPI backend and web interface for remote communication, command execution and interaction with a Raspberry Pi-powered humanoid robot.
-- 
+**Geospatial Analytics Platform**
+
+Developed an interactive web application using Sentinel-2 imagery and spectral indices to assess and visualize vegetation health, water stress and soil conditions across tea plantations.
+
+### [SkyNoid Cloud](https://github.com/notgivingadam/skynoid-cloud)
+
+**Humanoid Robot Interaction Platform**
+
+Developed a Python-based FastAPI backend and web interface for remote communication, command execution and interaction with a Raspberry Pi-powered humanoid robot.
+
 ## 9. Review and release notes
 
 Review the numerical kernel, input validation, polygon union/masking and export contracts first. Supporting audit reports, test cases and benchmark scripts are maintained separately from generated plugin runtime files. Do not commit virtual environments, caches, large generated rasters or private/local-path-bearing logs without reviewing them. Confirm dataset redistribution permissions and the project's license before publishing. The final release tag and ZIP version should match the plugin metadata.
