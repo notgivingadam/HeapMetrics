@@ -311,9 +311,19 @@ Developed an interactive web application using Sentinel-2 imagery and spectral i
 
 Developed a Python-based FastAPI backend and web interface for remote communication, command execution and interaction with a Raspberry Pi-powered humanoid robot.
 
-## 9. Review and release notes
+## 9. Release notes
 
-Review the numerical kernel, input validation, polygon union/masking and export contracts first. Supporting audit reports, test cases and benchmark scripts are maintained separately from generated plugin runtime files. Do not commit virtual environments, caches, large generated rasters or private/local-path-bearing logs without reviewing them. Confirm dataset redistribution permissions and the project's license before publishing. The final release tag and ZIP version should match the plugin metadata.
+### v1.0.0 — Initial release
+
+This release brings the complete heap volume analysis workflow into QGIS, from selecting heap boundaries and validating elevation data to calculating volumes and exporting reports.
+
+- Calculate cut, fill and net volumes for one or more heaps without double counting overlapping areas.
+- Explore results through the dashboard, spatial visualization, elevation profiles and comparison charts.
+- Review data quality and processing logs, and export results in CSV, JSON, GeoTIFF, GeoPackage, HTML and PDF formats.
+
+The release includes automated tests, numerical validation against QGIS, performance benchmarks and sample outputs from the provided dataset. It has been tested on QGIS 3.44.13 on Windows 11.
+
+To get started, download the plugin ZIP from the [GitHub Releases page](https://github.com/notgivingadam/HeapMetrics/releases) and install it using the QGIS Plugin Manager. Current limitations and planned improvements are described in Section 7.
 
 ## 10. Contact
 
