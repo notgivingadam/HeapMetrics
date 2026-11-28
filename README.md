@@ -1,8 +1,8 @@
 <h1><img src="HeapMetrics/icon.png" width="48" align="center" alt="HeapMetrics logo"> Heap<i>Metrics</i></h1>
 
-### Heap volume analysis in QGIS
+**Heap volume analysis in QGIS**
 
-Cut, fill and net volume estimation from elevation rasters (DEMs) and polygon boundaries.
+Cut, fill and net volume estimation from aligned elevation rasters and polygon boundaries.
 
 HeapMetrics is a desktop QGIS plugin for stockpile and earthwork measurement. It compares a heap surface DEM against a reference base DEM within user-selected footprints, reports individual and aggregate volumes, and produces spatial and tabular outputs for review. The workflow runs locally without a server or basemap service and does not modify the source datasets.
 
@@ -314,3 +314,7 @@ Developed a Python-based FastAPI backend and web interface for remote communicat
 ## 9. Review and release notes
 
 Review the numerical kernel, input validation, polygon union/masking and export contracts first. Supporting audit reports, test cases and benchmark scripts are maintained separately from generated plugin runtime files. Do not commit virtual environments, caches, large generated rasters or private/local-path-bearing logs without reviewing them. Confirm dataset redistribution permissions and the project's license before publishing. The final release tag and ZIP version should match the plugin metadata.
+
+## 10. Contact
+
+For questions, feedback or technical discussions about HeapMetrics, please contact [daminidsarma@gmail.com](mailto:daminidsarma@gmail.com).
