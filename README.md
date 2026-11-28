@@ -1,6 +1,9 @@
-<h1><img src="HeapMetrics/icon.png" width="48" align="center" alt="HeapMetrics logo"> Heap<i>Metrics</i></h1>
+<h1>
+  <img src="HeapMetrics/icon.png" width="45" valign="middle" alt="HeapMetrics Logo">
+  Heap<i>Metrics</i>
+</h1>
 
-**Heap volume analysis in QGIS**
+**Heap Volume Analysis in QGIS**
 
 Cut, fill and net volume estimation from aligned elevation rasters and polygon boundaries.
 
