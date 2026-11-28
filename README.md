@@ -5,7 +5,7 @@
 
 **Heap Volume Analysis in QGIS**
 
-Cut, fill and net volume estimation from elevation rasters (DEMs) and polygon boundaries.
+Cut, Fill and Net volume estimation from elevation rasters (DEMs) and polygon boundaries.
 
 HeapMetrics is a desktop QGIS plugin for cut, fill and net volume estimates related to stockpile and earthwork measurements. It compares a heap surface DEM against a reference base DEM within user-selected footprints (polygons), reports the individual and aggregate volumes, and produces spatial and tabular outputs for inspection. The workflow runs locally without a server or basemap service and does not modify the source datasets.
 
@@ -21,7 +21,7 @@ If the release asset is not yet available, use the source installation method be
 
 ## 1. Problem and solution
 
-Manually clipping elevation rasters (DEMs) and calculating surface volumes for multiple heaps is repetitive and can produce inconsistent masks and volume measurements. HeapMetrics brings validation, calculation, visualization, quality control and export into one workflow. It accepts existing polygon features or manually drawn boundaries as input, and calculates heap-wise volumes as well as the aggregate Cut, Fill and Net volumes. 
+Manually clipping elevation rasters (DEMs) and calculating surface volumes for multiple heaps is repetitive and can produce inconsistent masks and volume measurements. HeapMetrics brings validation, calculation, visualization, quality control and export into one workflow. It accepts existing polygon features or manually drawn boundaries as input, and calculates heap-wise elevation differences, volume as well as the aggregate Cut, Fill and Net volumes. 
 
 ### Features
 
@@ -59,26 +59,26 @@ If the release ZIP is unavailable, install the plugin from the repository source
 5. Restart QGIS, open **Plugins → Manage and Install Plugins → Installed**, and enable HeapMetrics.
 6. Launch HeapMetrics from the toolbar or Plugins menu.
 
-Both methods use QGIS's bundled runtime. No separate server, command-line execution of the plugin, or additional pip installation is required in the tested environment. You will need the Heap DEM, Base DEM and polygon boundaries to perform an analysis.
+Both methods use QGIS's bundled runtime. No separate server, command-line execution of the plugin, or additional pip installation is required in the tested environment. Users will need the Heap DEM, Base DEM and polygon boundaries to perform an analysis.
 
 ### Prepare inputs
 
 | Input | Description |
 |---|---|
 | Heap DEM | Raster representing the measured heap surface |
-| Base DEM | Raster representing the reference surface below or around the heap |
-| Polygon layer | Footprints delimiting the heaps to measure |
+| Base DEM | Raster representing the reference surface below, above or around the heap |
+| Polygon layer | Footprints representing the heaps to be measure |
 
-Use aligned, north-up rasters with matching CRS, dimensions, origin and resolution, a projected metre-based grid and default raster scale/offset. Both elevation surfaces must use metres and compatible vertical datums. The plugin checks spatial metadata but cannot independently verify the physical vertical reference. Polygon CRS may differ; polygons are transformed to the raster CRS in memory. Polygon Z coordinates are not used for integration.
+Use aligned, north-up rasters with matching CRS, dimensions, origin and resolution, a projected metre-based grid and default raster scale/offset. Both elevation surfaces must use metres and compatible vertical datums. The plugin checks spatial metadata but cannot yet independently verify the physical vertical reference. Polygon CRS may differ and the polygons are transformed to the raster CRS in memory. Polygon Z coordinates are not used for integration.
 
 ### Calculate volumes
 
 1. Select existing QGIS layers or browse to local raster and polygon files. For a GeoPackage, select the relevant polygon table.
-2. Choose all heap features or selected heap features. For map selection, click inside a heap to toggle it; right-click or Escape to return to the dialog. Overlapping hit features are toggled together.
-3. Alternatively, draw a footprint: left-click to add vertices, Backspace to undo, right-click to finish, Escape to cancel. Save temporary drawn boundaries to a GeoPackage before closing the project if they are needed later.
-4. Click **Validate Inputs**, resolve any errors, and review warnings.
-5. Keep spatial visualization enabled for map outputs, or disable it for statistics-only processing. Click **Calculate Volumes**.
-6. Review the **Overview**, **Heap Details**, **Visualization**, **Comparison**, **Quality Control** and **Processing Log** tabs. Choose a heap explicitly in the Visualization dropdown to display its east–west elevation profile. Double-click a heap result to zoom to it.
+2. Choose all heap features or selected heap features. For map selection, click inside a heap to toggle it and then right-click or Escape to return to the dialog. 
+3. Alternatively, to draw a heap polygon: left-click to add vertices, Backspace to undo, right-click to finish, Escape to cancel. Save temporary drawn boundaries to a GeoPackage before closing the project if they are needed later for analysis.
+4. Click **Validate Inputs** to resolve any errors and review warnings.
+5. Keep spatial visualization enabled for map outputs, or disable it for statistics-only. Click **Calculate Volumes**.
+6. Inspect the **Overview**, **Heap Details**, **Visualization**, **Comparison**, **Quality Control** and **Processing Log** tabs. Choose a heap explicitly in the Visualization dropdown to display its east–west elevation profile. Double-click a heap result to zoom to it.
 7. Use **Units** to change display units. Recalculate after modifying the input data or selected features.
 8. Open **Exports**, select formats and choose an existing destination folder. Each export creates a unique `HeapMetrics_YYYY-MM-DD_HH-MM-SS` directory.
 
@@ -88,7 +88,7 @@ Use aligned, north-up rasters with matching CRS, dimensions, origin and resoluti
 |---|---|
 | ![Individual heap selection](docs/images/individual_heap_selection.png) | ![Multiple heap selection](docs/images/multiple_heap_selection.png) |
 
-*Select one or multiple heap footprints directly in QGIS.*
+*Select one or multiple heap polygons directly in QGIS.*
 
 ### Individual heap analysis
 
@@ -106,19 +106,19 @@ Use aligned, north-up rasters with matching CRS, dimensions, origin and resoluti
 
 ![HeapMetrics visualization](docs/images/visualization.png)
 
-*Visualization interface for reviewing spatial results and individual elevation profiles.*
+*Visualization interface for spatial outputs and individual elevation profiles.*
 
 ### Quality control
 
 ![HeapMetrics quality control](docs/images/quality_control.png)
 
-*Coverage statistics and area discrepancy diagnostics.*
+*Coverage statistics and area discrepancy details.*
 
 ### Processing history and logging
 
 ![HeapMetrics processing log](docs/images/processing_log.png)
 
-*Detailed processing history for traceability and debugging.*
+*Detailed, step-wise processing history for errpr tracking and debugging.*
 
 ### Exporting results
 
@@ -131,18 +131,18 @@ Use aligned, north-up rasters with matching CRS, dimensions, origin and resoluti
 | Output | Contents |
 |---|---|
 | `heap_volumes.csv` | Individual measurements in selected display units |
-| `aggregate.csv` | Union-based aggregate statistics in selected display units |
-| `summary.json` | Full-precision SI measurements, metadata and available log history |
-| Difference GeoTIFF | Signed elevation differences on the original grid; masked outside valid footprint |
-| Heap GeoPackage | 2D polygon copies with individual volume attributes in SI units |
-| HTML / PDF | Branded report with measurements, QC, assumptions and available snapshots |
+| `aggregate.csv` | Union-based aggregate statistics (all heaps) in selected display units |
+| `summary.json` | SI unit measurements, metadata and available log history |
+| Difference GeoTIFF | Elevation difference raster (signed) for all heaps|
+| Heap GeoPackage | 2D polygon copies with individual volume calculation results as attributes (in SI units) |
+| HTML / PDF | Report with measurements, QC, assumptions and available snapshots |
 | `processing_log.txt` | Analysis history and export events |
 
-Spatial exports require a successful visualization run. PDF rendering uses Qt printing. Previously generated map groups and local visualization files are retained so saved projects can reopen them; remove unneeded layers and files manually. JSON and report histories reflect events available when each file is written.
+Spatial exports require a successful visualization run. PDF rendering uses Qt printing. Previously generated map groups and local visualization files are retained so saved projects can reopen them. Users can remove unecessary layers and files manually. JSON and report histories show events available when each file is written.
 
 ## 3. Methodology and technical choices
 
-For each raster cell whose centre lies within the selected footprint and for which both DEM values are valid:
+For each raster cell whose centre lies within the selected heap polygon and for which both DEM values are valid:
 
 - Elevation difference: `d = heap_elevation - base_elevation`.
 - Pixel area: `A = abs(GT[1] * GT[5])` for the supported north-up grid.
@@ -150,9 +150,9 @@ For each raster cell whose centre lies within the selected footprint and for whi
 - Fill volume (positive magnitude): `A * sum(max(-d, 0))`.
 - Net volume: `cut - fill`.
 
-NoData and nonfinite inputs are excluded. The kernel uses float64 differences and accumulation. Zero measured volume is distinct from unavailable measurements (`None` / N/A). Individual footprints are processed separately; the aggregate is integrated over their geometric union rather than the sum of individual volumes.
+NoData and nonfinite inputs are excluded. The kernel uses float64 differences and accumulation. Zero measured volume is distinct from unavailable measurements (`None` / N/A). Individual polygons are processed separately while the aggregate is integrated over their geometric union rather than the sum of individual volumes.
 
-Coverage inside the raster is valid sampled pixels divided by sampled pixels; extent coverage measures the footprint area intersecting the raster extent relative to its total area. The signed difference between raster-derived and vector footprint areas is a diagnostic, not a direct measure of volume error. Partial coverage must be considered before interpreting results.
+Coverage inside the raster is - valid sampled pixels divided by sampled pixels. Extent coverage measures the footprint area intersecting the raster extent relative to its total area. The signed difference between raster-derived and vector footprint areas is a diagnostic and not a direct measure of volume error. Partial coverage must be considered before interpreting results.
 
 ### Architecture
 
@@ -180,11 +180,11 @@ flowchart TD
 |---|---|
 | Python and PyQGIS | Integrate with existing map, layers, geometry operations and coordinate transforms rather than building a separate GIS application. |
 | GDAL/OGR and PROJ | Read raster metadata and bounded windows, rasterize footprints and generate spatial outputs using established geospatial libraries. |
-| NumPy | Vectorized masking, subtraction and reduction; isolated numerical kernel can be tested without QGIS. |
+| NumPy | Vectorized masking, subtraction and reduction. Isolated numerical kernel can be tested without QGIS. |
 | Qt/PyQt | Native desktop interface and PDF reporting without a separate frontend or browser service. |
-| Pixel-centre integration | Deterministic, simple grid-based estimation without resampling the supplied surfaces. |
+| Pixel-centre integration | Simple grid-based estimation without resampling the input surfaces. Requires less computation time. |
 | Polygon union | Avoid duplicate sampled pixels in aggregate measurements. |
-| Modular local architecture | Separate UI, numerical calculation, validation, presentation and exports for maintenance and targeted testing. |
+| Modular local architecture | Separate UI, numerical calculation, validation, presentation and exports for maintenance and targeted, dedicated testing. |
 
 ### Source organization
 
@@ -200,7 +200,7 @@ HeapMetrics/
   tests/                                        # unit and native integration tests
 ```
 
-At repository level, keep the documentation, benchmark scripts and curated test evidence separate from the installable plugin:
+At the repository level, the documentation, benchmark scripts and test evidence have been kept separate from the installable plugin:
 
 ```text
 .
@@ -221,11 +221,11 @@ At repository level, keep the documentation, benchmark scripts and curated test 
     └── sample_exports/
 ```
 
-The full `Audit_Reports/` directory remains local; only reviewed evidence should be copied into `results/`. See [the plugin changelog](HeapMetrics/CHANGELOG.md) for release history.
+The full `Audit_Reports/` directory has been kept local. Only reviewed evidence has been copied into `results/`. See [the plugin changelog](HeapMetrics/CHANGELOG.md) for release history.
 
 ## 4. Results for the provided data
 
-The supplied DEMs were aligned on EPSG:32644, 5757 × 3196 pixels, with approximately 0.081 m pixel spacing and pixel area 0.00656070527386 m². Both rasters were Float32 with NoData −32767. Three EPSG:4326 polygons were transformed to the supplied raster grid; no raster resampling was performed.
+The supplied DEMs were aligned on EPSG:32644, 5757 × 3196 pixels, with approximately 0.081 m pixel spacing and pixel area 0.00656070527386 m². Both rasters were Float32 with NoData −32767. Three EPSG:4326 polygons were transformed to the supplied raster grid. No raster resampling was performed.
 
 | Heap FID | Footprint (m²) | Valid pixels | Cut (m³) | Fill (m³) | Net (m³) |
 |---|---:|---:|---:|---:|---:|
@@ -234,11 +234,11 @@ The supplied DEMs were aligned on EPSG:32644, 5757 × 3196 pixels, with approxim
 | 2 | 2047.25 | 312,046 | 6502.591417 | 0 | 6502.591417 |
 | **Union** | **7821.60** | **1,192,230** | **28643.260122** | **0** | **28643.260122** |
 
-Aggregate valid raster area: 7821.869649 m²; mean elevation difference: 3.661945 m; minimum: 0 m; maximum: 10.398096 m. Valid sampled coverage and aggregate extent coverage were 100%; QC was OK. Raster-minus-vector footprint discrepancy was +0.271442 m² (0.003470%). This small discrepancy is consistent with pixel-centre approximation.
+Aggregate valid raster area: 7821.869649 m². Mean elevation difference: 3.661945 m, minimum: 0 m, maximum: 10.398096 m. Valid sampled coverage and aggregate extent coverage were 100% each. QC was OK. Raster-minus-vector footprint discrepancy was +0.271442 m² (0.003470%). This small discrepancy is consistent with pixel-centre approximation.
 
 ### Independent numerical validation
 
-The previous independent QGIS Raster Calculator / Raster Surface Volume workflow produced 28643.26012150304 m³, compared with HeapMetrics' 28643.260121503037 m³ (agreement to floating-point precision). The earlier mask comparison recorded 1,192,230 valid pixels and zero residual MAE, RMSE and maximum absolute difference. This verifies consistency with the reference raster method, not survey-grade accuracy against external ground truth.
+An independent validation was performed by using Raster Calculator and Taster Surface Volume on QGIS. The previous independent QGIS workflow produced 28643.26012150304 m³ as compared to HeapMetrics' 28643.260121503037 m³ (agreement to floating-point precision). The earlier mask comparison recorded 1,192,230 valid pixels. 
 
 ### Selection and repeatability
 
@@ -248,7 +248,7 @@ The previous independent QGIS Raster Calculator / Raster Surface Volume workflow
 | Multiple | 0, 2 | 22715.149669 | 896,091 |
 | All | 0, 1, 2 | 28643.260122 | 1,192,230 |
 
-Exported individual results match across these selections. Ten consecutive same-session calculations were reported identical during manual testing. This is repeatability on the tested environment, not proof of reproducibility on other systems.
+Exported individual results match across these selections. Ten consecutive same-session calculations were reported identical during manual testing. This is repeatability on the tested environment but not a proof of reproducibility on other systems.
 
 ### Sample analysis outputs and validation evidence
 
@@ -260,7 +260,7 @@ Exported individual results match across these selections. Ten consecutive same-
 
 Each selection includes CSV statistics, GeoTIFF, GeoPackage, JSON, HTML, PDF and a processing log.
 
-- [Independent numerical validation](results/numerical_validation/validation_summary.md): earlier uploaded reference and plugin rasters independently compared; zero mask mismatches and zero residuals.
+- [Independent numerical validation](results/numerical_validation/validation_summary.md): earlier uploaded reference (QGIS raster) and plugin rasters independently compared with zero mask mismatches. 
 
 ## 5. Testing and development
 
@@ -276,7 +276,7 @@ python -m compileall -q HeapMetrics
 python -m unittest discover -s HeapMetrics/tests -v
 ```
 
-The v0.9.1 static audit recorded 18 formatted files, zero selected Ruff violations, successful compilation and seven passing baseline tests. The expanded suite contains 84 tests (61 standalone and 23 native). Local completion was reported for the expanded tests; the consolidated 84-test log was not supplied for independent review. Native tests must execute inside QGIS, not merely be skipped in the standalone environment. See [ENVIRONMENT.md](ENVIRONMENT.md) for native execution instructions.
+The v0.9.1 static audit recorded 18 formatted files, zero selected Ruff violations, successful compilation and seven passing baseline tests. The expanded suite contains 84 tests (61 standalone and 23 native). Local completion was reported for the expanded tests but the consolidated 84-test log was not supplied for independent review. Native tests must execute inside QGIS, not merely be skipped in the standalone environment. See [ENVIRONMENT.md](ENVIRONMENT.md) for native execution instructions.
 
 | Test module | Cases | Scope |
 |---|---:|---|
@@ -288,7 +288,7 @@ The v0.9.1 static audit recorded 18 formatted files, zero selected Ruff violatio
 | test_validator.py | 13 | Native raster and input validation |
 | test_spatial.py | 10 | Native masking, polygon union, CRS and difference raster |
 
-Manual QGIS testing additionally covered installation, drawing, selection, dashboards, profiles, export formats, error recovery and lifecycle operations. Full code coverage and multi-platform testing were not pursued within the assignment scope.
+Manual QGIS testing additionally covered installation, drawing, selection, dashboards, profiles, export formats, error recovery and lifecycle operations. Full code coverage and multi-platform testing were not pursued within the scope of this release.
 
 See the [automated test reports](results/automated_tests/) and [baseline static audit](results/automated_tests/baseline_audit/).
 
@@ -296,7 +296,7 @@ See the [automated test reports](results/automated_tests/) and [baseline static 
 
 The complete QGIS calculation and visualization took 0.600 s for one heap, 0.983 s for two heaps and 1.136 s for all three (1.301 s including dashboard preparation). These are individual observed runs, not repeated end-to-end averages.
 
-A separate NumPy-only benchmark used Python 3.14.7, NumPy 2.5.5 on Windows 11 AMD64, Float32 raster inputs, a full Boolean mask, 0.01 m² cells and repeating differences +2, −1, 0, +3 m. One warm-up and five measured calls per size; input generation and numerical checks were excluded from timing. All five workload summaries recorded PASS.
+A separate NumPy-only benchmark used Python 3.14.7, NumPy 2.5.5 on Windows 11 AMD64, Float32 raster inputs, a full Boolean mask, 0.01 m² cells and repeating differences +2, −1, 0, +3 m. One warm-up and five measured calls per size. Input generation and numerical checks were excluded from timing. All five workload summaries recorded PASS.
 
 | Raster size | Pixels | Median (s) | Mean (s) | Median throughput (M pixels/s) |
 |---|---:|---:|---:|---:|
@@ -306,7 +306,7 @@ A separate NumPy-only benchmark used Python 3.14.7, NumPy 2.5.5 on Windows 11 AM
 | 2048 × 2048 | 4,194,304 | 0.137925 | 0.136751 | 30.41 |
 | 4096 × 4096 | 16,777,216 | 0.481186 | 0.491262 | 34.87 |
 
-Reproduce with `python -m benchmarks.benchmark_volume_core`. Raw measurements and summary are generated under `Audit_Reports/08_Performance_Benchmarking/` in the development workspace; curated copies belong in `results/performance/`. The observed kernel throughput is about 30–45 million pixels/s, not an end-to-end service capacity claim.
+Reproduce with `python -m benchmarks.benchmark_volume_core`. Raw measurements and summary are generated under `Audit_Reports/08_Performance_Benchmarking/` in the development workspace, curated copies are present in `results/performance/`. The observed kernel throughput is about 30–45 million pixels/s, not an end-to-end service capacity claim.
 
 Raster-window processing avoids reading entire rasters for each small heap. However, a widely dispersed union can create a large bounding window, and NumPy temporaries and full-grid visualization increase memory and I/O requirements. For larger jobs, block-wise processing, incremental reductions and tiled output generation are logical extensions. Peak memory and many-feature scaling have not been formally measured.
 
@@ -316,22 +316,22 @@ Benchmark evidence: [summary](results/performance/kernel_summary.csv), [individu
 
 | Current decision / limitation | Reason and next improvement |
 |---|---|
-| Pixel-centre rather than fractional coverage | Predictable and efficient; fractional boundary weighting could improve small or irregular footprint estimates. |
-| Require aligned north-up rasters | Avoid hidden resampling and grid shifts; add explicit optional alignment with documented interpolation choices. |
-| Assume compatible vertical datums and metre elevations | Metadata alone cannot establish vertical agreement; add explicit vertical-reference checks and uncertainty reporting. |
-| Synchronous processing and bounded windows | Simpler local workflow; introduce cancellable background tasks and block-wise integration for large jobs. |
-| Full-grid optional difference output and retained run files | Preserves spatial reference and saved project usability; add managed output cleanup and tiled writing where useful. |
-| Single east–west profile per selected heap | Useful diagnostic rather than a 3D reconstruction; add arbitrary transects and optional 3D views. |
-| No external basemap or cloud service | Keeps operation local and avoids external dependencies; optional services can be considered later. |
-| Tested on one QGIS/OS combination | Freeze and document the tested runtime; expand compatibility checks and clean-machine installation testing. |
+| Pixel-centre rather than fractional coverage | Predictable and computationally efficient. Fractional boundary weighting could improve small or irregular heap polygon estimates. |
+| Require aligned north-up rasters | Avoid hidden resampling and grid shifts. Add explicit optional alignment with documented interpolation choices. |
+| Assume compatible vertical datums and metre elevations | Metadata alone cannot establish vertical agreement. Add explicit vertical-reference checks and uncertainty reporting. |
+| Synchronous processing and bounded windows | Simpler local workflow. Introduce cancellable background tasks and block-wise integration for large jobs. |
+| Full-grid optional difference output and retained run files | Preserves spatial reference and saved project usability. Add managed output cleanup and tiled writing where useful. |
+| Single east–west profile per selected heap | Useful diagnostic rather than a 3D reconstruction. Add arbitrary transects and optional 3D views. |
+| No external basemap or cloud service | Keeps operation local and avoids external dependencies. Basemap services can be considered later. |
+| Tested on one QGIS/OS combination | Freeze and document the tested runtime. Expand compatibility checks and clean-machine installation testing. |
 
-The processing log records validation, transformations, window and mask counts, volume statistics, QC and output events using elapsed monotonic timestamps. Logs are displayed after synchronous calculation, not as live progress. Failed spatial visualization does not discard successful numerical results; spatial export is unavailable until visualization succeeds. Failed exports clean up incomplete output directories. There is no external monitoring service or distributed execution.
+The processing log records validation, transformations, window and mask counts, volume statistics, QC and output events using elapsed monotonic timestamps. Logs are displayed after synchronous calculation, not as live progress. Failed spatial visualization does not discard successful numerical results. Spatial export is unavailable until visualization succeeds. Failed exports clean up incomplete output directories. There is no external monitoring service.
 
 ## 8. Other code projects
 
 ### [Tea Garden Health Analyzer](https://github.com/notgivingadam/tea-garden-health-analyzer)
 
-**Geospatial Analytics Platform**
+**Geospatial Crop Health Analytics Platform**
 
 Developed an interactive web application using Sentinel-2 imagery and spectral indices to assess and visualize vegetation health, water stress and soil conditions across tea plantations.
 
@@ -339,21 +339,21 @@ Developed an interactive web application using Sentinel-2 imagery and spectral i
 
 **Humanoid Robot Interaction Platform**
 
-Developed a Python-based FastAPI backend and web interface for remote communication, command execution and interaction with a Raspberry Pi-powered humanoid robot.
+Developed a Python-based (FastAPI backend) web interface for remote communication, command execution and interaction with a Raspberry Pi-powered humanoid robot.
 
 ## 9. Release notes
 
-### v1.0.0 — Initial release (release package pending publication)
+### v1.0.0 — Initial release 
 
 This release brings the complete heap volume analysis workflow into QGIS, from selecting heap boundaries and validating elevation data to calculating volumes and exporting reports.
 
-- Calculate cut, fill and net volumes for one or more heaps without double counting overlapping areas.
+- Calculate Cut, Fill and Net volumes for one or more heaps without double counting overlapping areas.
 - Explore results through the dashboard, spatial visualization, elevation profiles and comparison charts.
 - Review data quality and processing logs, and export results in CSV, JSON, GeoTIFF, GeoPackage, HTML and PDF formats.
 
-The release includes automated tests, numerical validation against QGIS, performance benchmarks and sample outputs from the provided dataset. It has been tested on QGIS 3.44.13 on Windows 11.
+The release includes automated tests, numerical validation against QGIS, performance benchmarks and sample outputs from the provided input dataset. It has been tested on QGIS 3.44.13 on Windows 11.
 
-To get started, install from the repository source using Method 2, or download the dedicated plugin ZIP from the [GitHub Releases page](https://github.com/notgivingadam/HeapMetrics/releases) once it is published and install it using the QGIS Plugin Manager. Current limitations and planned improvements are described in Section 7.
+To get started, install from the repository source using Method 2, or download the dedicated plugin ZIP from the [GitHub Releases page](https://github.com/notgivingadam/HeapMetrics/releases) and install it using the QGIS Plugin Manager. Current limitations and planned improvements are described in Section 7.
 
 ## 10. Contact
 
