@@ -1,0 +1,18 @@
+test_aligned_inputs (test_validator.ValidatorTests.test_aligned_inputs) ... ok
+test_crs_mismatch (test_validator.ValidatorTests.test_crs_mismatch) ... ok
+test_dimension_mismatch (test_validator.ValidatorTests.test_dimension_mismatch) ... ok
+test_empty_selection_and_recovery (test_validator.ValidatorTests.test_empty_selection_and_recovery) ... ok
+test_geographic_crs (test_validator.ValidatorTests.test_geographic_crs) ... ok
+test_invalid_polygon (test_validator.ValidatorTests.test_invalid_polygon) ... ok
+test_missing_inputs (test_validator.ValidatorTests.test_missing_inputs) ... ok
+test_nondefault_scale (test_validator.ValidatorTests.test_nondefault_scale) ... ok
+test_origin_mismatch (test_validator.ValidatorTests.test_origin_mismatch) ... ok
+test_outside_polygon (test_validator.ValidatorTests.test_outside_polygon) ... ok
+test_partial_coverage_warning (test_validator.ValidatorTests.test_partial_coverage_warning) ... ok
+test_resolution_mismatch (test_validator.ValidatorTests.test_resolution_mismatch) ... ok
+test_rotated_raster (test_validator.ValidatorTests.test_rotated_raster) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.346s
+
+OK

@@ -1,0 +1,15 @@
+test_disjoint_polygon_union (test_spatial.SpatialTests.test_disjoint_polygon_union) ... ok
+test_full_footprint (test_spatial.SpatialTests.test_full_footprint) ... ok
+test_no_valid_data (test_spatial.SpatialTests.test_no_valid_data) ... ok
+test_nodata_in_both_dems (test_spatial.SpatialTests.test_nodata_in_both_dems) ... ok
+test_overlapping_polygon_union (test_spatial.SpatialTests.test_overlapping_polygon_union) ... ok
+test_partial_extent (test_spatial.SpatialTests.test_partial_extent) ... ok
+test_pixel_centre_mask (test_spatial.SpatialTests.test_pixel_centre_mask) ... ok
+test_polygon_crs_transformation (test_spatial.SpatialTests.test_polygon_crs_transformation) ... ok
+test_selected_features_only (test_spatial.SpatialTests.test_selected_features_only) ... ok
+test_signed_difference_raster (test_spatial.SpatialTests.test_signed_difference_raster) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.373s
+
+OK

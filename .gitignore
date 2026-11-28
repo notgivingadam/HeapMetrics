@@ -1,0 +1,43 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Development caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# IDE files
+.vscode/
+.idea/
+
+# Local audit reports and input datasets
+/Audit_Reports/
+/data/
+
+# Release archives
+*.zip
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+*.gpkg-shm
+*.gpkg-wal
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets
+.env
+.env.*

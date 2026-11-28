@@ -1,0 +1,7 @@
+Python: 3.14.7
+NumPy: 2.5.5
+Platform: Windows-11-10.0.26200-SP0
+CPU: AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD
+Scope: NumPy kernel only; input generation and checks excluded.
+One untimed warm-up per size; Float32 inputs; full Boolean mask.
+Pixel area: 0.01 m²; repeating differences +2, -1, 0, +3 m.

@@ -1,0 +1,4 @@
+# HeapMetrics native QGIS plugin: no additional pip requirements.
+# Python, PyQGIS, NumPy, GDAL/OGR, PROJ and Qt/PyQt are supplied by QGIS.
+# See ENVIRONMENT.md for tested runtime versions.
+# Standalone development dependencies are pinned in requirements-dev.txt.

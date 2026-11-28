@@ -1,0 +1,2 @@
+﻿valid_pixels,sampled_pixels,valid_area_m²,cut_m³,fill_m³,net_m³,cut_area_m²,fill_area_m²,mean_dh_m,min_dh_m,max_dh_m,heap_id,footprint_m²,extent_coverage_pct,coverage_pct,qc_status,zero_area_m²,area_delta_m²,area_delta_pct
+296139,296139,1942.8806990967241,5928.110452011462,-0.0,5928.110452011462,1792.1484954297055,0.0,3.0511963265513597,0.0,6.255037307739258,1,1942.8029692601413,100.0,100.0,OK,150.73220366701867,0.07772983658287558,0.0040009119716590035

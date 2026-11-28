@@ -1,0 +1,12 @@
+[general]
+name=HeapMetrics
+description=Cut, Fill and Net Volume Analyzer with blue branded UI, map selection, and results dashboard
+version=1.0.0
+qgisMinimumVersion=3.44
+qgisMaximumVersion=3.99
+author=HeapMetrics project
+email=
+about=Calculate individual and aggregate cut, fill and net volumes using aligned DEMs and polygon footprints.
+category=Raster
+icon=icon.png
+experimental=True

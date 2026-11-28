@@ -1,0 +1,114 @@
+[   0.000 s] STEP 01 — Analysis initialization
+[   0.000 s] Selection: All heap features; pixel-centre method; internal SI units.
+[   0.002 s] STEP 02 — Input inspection and validation
+[   0.004 s] Heap DEM: heap-dem
+[   0.004 s]   CRS: EPSG:32644
+[   0.004 s]   Dimensions: 5757 x 3196
+[   0.004 s]   Pixel size: 0.0809981761334, -0.0809981852315
+[   0.004 s]   NoData: -32767.0
+[   0.004 s]   Type: Float32
+[   0.004 s] Base DEM: base_dem
+[   0.004 s]   CRS: EPSG:32644
+[   0.004 s]   Dimensions: 5757 x 3196
+[   0.004 s]   Pixel size: 0.0809981761334, -0.0809981852315
+[   0.004 s]   NoData: -32767.0
+[   0.004 s]   Type: Float32
+[   0.004 s] Projected pixel area: 0.00656070527386 m²
+[   0.004 s] Polygon layer: polygons (EPSG:4326)
+[   0.004 s] Features to process: 3
+[   0.004 s] Polygon coordinate transformation required.
+[   0.004 s] WARNING: Confirm that both DEMs use metres and compatible vertical datums.
+[   0.004 s] INPUT CHECK PASSED (metadata and geometry only)
+[   0.004 s] STEP 03 — Open source rasters and initialize processing grid
+[   0.004 s] SUCCESS: Both source rasters opened read-only.
+[   0.008 s] Source CRS verified; grid 5757 × 3196; pixel area 0.00656070527386 m².
+[   0.008 s] Raster grids aligned; no resampling performed. Source inputs unchanged.
+[   0.008 s] STEP 04 — Vector transformation and individual heap processing
+[   0.008 s] Vector CRS: EPSG:4326 → EPSG:32644
+[   0.008 s] Heap_0: geometry validated and transformed in memory.
+[   0.008 s] Heap_0: raster window and mask
+[   0.008 s]   Window: column 1079, row 2667, width 1600, height 448 pixels.
+[   0.013 s]   Pixel-centre mask created: 584,045 sampled cells.
+[   0.041 s]   Heap DEM window read; NoData and invalid values masked.
+[   0.058 s]   Base DEM window read; NoData and invalid values masked.
+[   0.058 s]   Integrating elevation differences (cut, fill, net) and statistics.
+[   0.074 s]   Footprint: 3831.550006 m²; valid area: 3831.747112 m².
+[   0.074 s]   Sampled: 584,045; valid: 584,045; excluded invalid: 0.
+[   0.074 s]   Positive: 525,299; negative: 0; zero: 58,746 cells.
+[   0.074 s]   Cut: 16212.55825279 m³; Fill: -0.00000000 m³; Net: 16212.55825279 m³.
+[   0.074 s]   Elevation difference min/mean/max: 0.000000 / 4.231114 / 10.398096 m.
+[   0.074 s]   QC: OK; extent coverage: 100.0; valid coverage: 100.0 (%).
+[   0.074 s]   Footprint area difference: 0.197106 m².
+[   0.094 s]   Individual elevation profile sampled.
+[   0.094 s]   Measurement completed in 0.086 s.
+[   0.095 s] Heap_1: geometry validated and transformed in memory.
+[   0.095 s] Heap_1: raster window and mask
+[   0.095 s]   Window: column 2938, row 1445, width 837, height 435 pixels.
+[   0.097 s]   Pixel-centre mask created: 296,139 sampled cells.
+[   0.113 s]   Heap DEM window read; NoData and invalid values masked.
+[   0.130 s]   Base DEM window read; NoData and invalid values masked.
+[   0.130 s]   Integrating elevation differences (cut, fill, net) and statistics.
+[   0.138 s]   Footprint: 1942.802969 m²; valid area: 1942.880699 m².
+[   0.138 s]   Sampled: 296,139; valid: 296,139; excluded invalid: 0.
+[   0.138 s]   Positive: 273,164; negative: 0; zero: 22,975 cells.
+[   0.138 s]   Cut: 5928.11045201 m³; Fill: -0.00000000 m³; Net: 5928.11045201 m³.
+[   0.138 s]   Elevation difference min/mean/max: 0.000000 / 3.051196 / 6.255037 m.
+[   0.138 s]   QC: OK; extent coverage: 100.0; valid coverage: 100.0 (%).
+[   0.138 s]   Footprint area difference: 0.077730 m².
+[   0.149 s]   Individual elevation profile sampled.
+[   0.149 s]   Measurement completed in 0.054 s.
+[   0.150 s] Heap_2: geometry validated and transformed in memory.
+[   0.150 s] Heap_2: raster window and mask
+[   0.150 s]   Window: column 2361, row 1470, width 573, height 686 pixels.
+[   0.152 s]   Pixel-centre mask created: 312,046 sampled cells.
+[   0.165 s]   Heap DEM window read; NoData and invalid values masked.
+[   0.179 s]   Base DEM window read; NoData and invalid values masked.
+[   0.179 s]   Integrating elevation differences (cut, fill, net) and statistics.
+[   0.189 s]   Footprint: 2047.245231 m²; valid area: 2047.241838 m².
+[   0.189 s]   Sampled: 312,046; valid: 312,046; excluded invalid: 0.
+[   0.189 s]   Positive: 299,108; negative: 0; zero: 12,938 cells.
+[   0.189 s]   Cut: 6502.59141670 m³; Fill: -0.00000000 m³; Net: 6502.59141670 m³.
+[   0.189 s]   Elevation difference min/mean/max: 0.000000 / 3.176269 / 8.081911 m.
+[   0.189 s]   QC: OK; extent coverage: 99.99999999936311; valid coverage: 100.0 (%).
+[   0.189 s]   Footprint area difference: -0.003393 m².
+[   0.205 s]   Individual elevation profile sampled.
+[   0.205 s]   Measurement completed in 0.055 s.
+[   0.206 s] STEP 05 — Aggregate calculation and quality control
+[   0.206 s] TOTAL (union): raster window and mask
+[   0.206 s]   Window: column 1079, row 1445, width 2696, height 1670 pixels.
+[   0.225 s]   Pixel-centre mask created: 1,192,230 sampled cells.
+[   0.285 s]   Heap DEM window read; NoData and invalid values masked.
+[   0.348 s]   Base DEM window read; NoData and invalid values masked.
+[   0.348 s]   Integrating elevation differences (cut, fill, net) and statistics.
+[   0.404 s]   Footprint: 7821.598206 m²; valid area: 7821.869649 m².
+[   0.404 s]   Sampled: 1,192,230; valid: 1,192,230; excluded invalid: 0.
+[   0.404 s]   Positive: 1,097,571; negative: 0; zero: 94,659 cells.
+[   0.404 s]   Cut: 28643.26012150 m³; Fill: -0.00000000 m³; Net: 28643.26012150 m³.
+[   0.404 s]   Elevation difference min/mean/max: 0.000000 / 3.661945 / 10.398096 m.
+[   0.404 s]   QC: OK; extent coverage: 100.0; valid coverage: 100.0 (%).
+[   0.404 s]   Footprint area difference: 0.271442 m².
+[   0.404 s]   Measurement completed in 0.198 s.
+[   0.404 s] STEP 06 — Spatial output generation
+[   0.406 s] Writing masked, compressed Difference DEM on original grid.
+[   1.034 s] SUCCESS: Saved C:\Users\Damini\AppData\Roaming\QGIS\QGIS3\profiles\default\HeapMetrics\visualizations\run_77vrxn_t\difference.tif; actual range 0 to 10.398096 m.
+[   1.054 s] Adaptive raster colour ramp applied.
+[   1.104 s] SUCCESS: Heap volume GeoPackage written; 3 result features styled and labelled.
+[   1.116 s] SUCCESS: Result raster and polygon layers added to QGIS.
+[   1.133 s] STEP 07 — Results dashboard and export preparation
+[   1.135 s] Processing time (calculation and visualization): 1.136 s
+[   1.135 s] Visualization files: C:\Users\Damini\AppData\Roaming\QGIS\QGIS3\profiles\default\HeapMetrics\visualizations\run_77vrxn_t
+[   1.301 s] Dashboard, individual profile selector, comparison chart and QC populated; export enabled.
+[   1.301 s] STEP 08 — Analysis summary: 3 heaps; elapsed 1.301 s including report preparation.
+[   1.301 s] SUCCESS: Calculation completed; inspect QC flags.
+[   0.000 s] STEP 09 — Export generation (elapsed times restart for each export)
+[export 0.000 s] EXPORT — Selected formats: CSV, JSON, GeoTIFF, GeoPackage, HTML, PDF
+[export 0.002 s] Output directory: E:\Damini\Assignments\Heaps\HeapMetrics_Development\Audit_Reports\06_QGIS_Integration_Testing\Final Outputs\All Heaps\HeapMetrics_2026-11-28_18-25-08
+[export 0.003 s] Saved heap_volumes.csv
+[export 0.004 s] Saved aggregate.csv
+[export 0.006 s] Saved summary.json
+[export 0.009 s] Saved difference.tif
+[export 0.010 s] Saved heap_volumes.gpkg
+[export 0.018 s] Saved report.html
+[export 0.425 s] Saved report.pdf
+[export 0.425 s] All requested output files written in 0.425 s.
+SUCCESS: Export completed.

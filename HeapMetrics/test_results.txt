@@ -1,0 +1,13 @@
+test_empty (test_core.Tests.test_empty) ... ok
+test_exports (test_core.Tests.test_exports) ... ok
+test_invalid_area (test_core.Tests.test_invalid_area) ... ok
+test_logger (test_core.Tests.test_logger) ... ok
+test_mask (test_core.Tests.test_mask) ... ok
+test_missing_spatial (test_core.Tests.test_missing_spatial) ... ok
+test_mixed (test_core.Tests.test_mixed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK
+Reference raster regression: 1192230 28643.260121503037 -0.0 28643.260121503037
