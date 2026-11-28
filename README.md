@@ -6,6 +6,10 @@ Cut, fill and net volume estimation from aligned elevation rasters and polygon b
 
 HeapMetrics is a desktop QGIS plugin for stockpile and earthwork measurement. It compares a heap surface DEM against a reference base DEM within user-selected footprints, reports individual and aggregate volumes, and produces spatial and tabular outputs for review. The workflow runs locally without a server or basemap service and does not modify the source datasets.
 
+**[Download the plugin from GitHub Releases](https://github.com/notgivingadam/HeapMetrics/releases)** · [Install from source](#method-2--install-from-repository-source-windows) · [Installation instructions](#2-installation-and-usage)
+
+If the release asset is not yet available, use the source installation method below.
+
 ## Application Preview
 
 ![HeapMetrics overview dashboard](docs/images/overview.png)
@@ -30,9 +34,28 @@ Manually clipping elevation rasters and calculating surface volumes for multiple
 
 The tested runtime is **QGIS 3.44.13-Solothurn on Windows 11 (AMD64)**, with bundled Python 3.12.13, NumPy 2.4.6, GDAL/OGR 3.13.2, PROJ 9.8.1, Qt 5.15.13 and PyQt 5.15.11. No additional pip packages are required in this QGIS installation. These are tested versions, not minimum supported versions. See [ENVIRONMENT.md](ENVIRONMENT.md) for the environment and development setup.
 
-1. Open QGIS and select **Plugins → Manage and Install Plugins → Install from ZIP**.
-2. Choose the HeapMetrics plugin release ZIP and enable the plugin.
-3. Open HeapMetrics from its toolbar or plugin menu.
+### Method 1 — Install from GitHub Releases (recommended)
+
+1. Open [GitHub Releases](https://github.com/notgivingadam/HeapMetrics/releases) and download `HeapMetrics_v1.0.0.zip` from the Assets section of the v1.0.0 release, once published. Keep the ZIP intact. If it is not listed, use Method 2 below.
+2. Open QGIS and select **Plugins → Manage and Install Plugins → Install from ZIP**.
+3. Browse to `HeapMetrics_v1.0.0.zip` and click **Install Plugin**.
+4. If needed, enable HeapMetrics under **Plugins → Manage and Install Plugins → Installed**.
+5. Open HeapMetrics from its toolbar or plugin menu, then follow the input preparation and calculation steps below.
+
+> **Important:** Do not install GitHub's automatically generated `Source code (zip)` or the ZIP obtained through **Code → Download ZIP** directly in QGIS. These archives contain the entire repository, not the standalone plugin package. The installable ZIP must contain `HeapMetrics/metadata.txt` and `HeapMetrics/__init__.py` directly under the top-level `HeapMetrics/` folder.
+
+### Method 2 — Install from repository source (Windows)
+
+If the release ZIP is unavailable, install the plugin from the repository source:
+
+1. On the [repository page](https://github.com/notgivingadam/HeapMetrics), select **Code → Download ZIP** and extract `HeapMetrics-main.zip`.
+2. Locate the inner `HeapMetrics` folder containing `metadata.txt`, `__init__.py`, `icon.png` and the Python modules.
+3. Close QGIS. Press **Windows + R**, enter `%APPDATA%\QGIS\QGIS3\profiles\default\python\plugins` and press Enter. For a different QGIS profile, use that profile's `python/plugins` directory instead.
+4. Copy only the inner `HeapMetrics` folder into the plugins directory (create the directory if needed). If replacing an existing installation, back it up outside the plugins directory first. The final path must be `plugins/HeapMetrics/metadata.txt`, not `plugins/HeapMetrics-main/HeapMetrics/metadata.txt`.
+5. Restart QGIS, open **Plugins → Manage and Install Plugins → Installed**, and enable HeapMetrics.
+6. Launch HeapMetrics from the toolbar or Plugins menu.
+
+Both methods use QGIS's bundled runtime. No separate server, command-line execution of the plugin, or additional pip installation is required in the tested environment. You will need the Heap DEM, Base DEM and polygon boundaries to perform an analysis.
 
 ### Prepare inputs
 
@@ -144,6 +167,9 @@ flowchart TD
     D -.-> J
     F -.-> J
     I -.-> J
+    classDef heapBlue fill:#00568F,stroke:#00568F,color:#FFFFFF;
+    class A,B,C,D,E,F,G,H,I,J heapBlue;
+    linkStyle default stroke:#00568F,stroke-width:1.5px;
 ```
 
 | Choice | Rationale |
@@ -313,7 +339,7 @@ Developed a Python-based FastAPI backend and web interface for remote communicat
 
 ## 9. Release notes
 
-### v1.0.0 — Initial release
+### v1.0.0 — Initial release (release package pending publication)
 
 This release brings the complete heap volume analysis workflow into QGIS, from selecting heap boundaries and validating elevation data to calculating volumes and exporting reports.
 
@@ -323,7 +349,7 @@ This release brings the complete heap volume analysis workflow into QGIS, from s
 
 The release includes automated tests, numerical validation against QGIS, performance benchmarks and sample outputs from the provided dataset. It has been tested on QGIS 3.44.13 on Windows 11.
 
-To get started, download the plugin ZIP from the [GitHub Releases page](https://github.com/notgivingadam/HeapMetrics/releases) and install it using the QGIS Plugin Manager. Current limitations and planned improvements are described in Section 7.
+To get started, install from the repository source using Method 2, or download the dedicated plugin ZIP from the [GitHub Releases page](https://github.com/notgivingadam/HeapMetrics/releases) once it is published and install it using the QGIS Plugin Manager. Current limitations and planned improvements are described in Section 7.
 
 ## 10. Contact
 
