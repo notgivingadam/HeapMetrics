@@ -5,9 +5,9 @@
 
 **Heap Volume Analysis in QGIS**
 
-Cut, fill and net volume estimation from aligned elevation rasters and polygon boundaries.
+Cut, fill and net volume estimation from elevation rasters (DEMs) and polygon boundaries.
 
-HeapMetrics is a desktop QGIS plugin for stockpile and earthwork measurement. It compares a heap surface DEM against a reference base DEM within user-selected footprints, reports individual and aggregate volumes, and produces spatial and tabular outputs for review. The workflow runs locally without a server or basemap service and does not modify the source datasets.
+HeapMetrics is a desktop QGIS plugin for cut, fill and net volume estimates related to stockpile and earthwork measurements. It compares a heap surface DEM against a reference base DEM within user-selected footprints (polygons), reports the individual and aggregate volumes, and produces spatial and tabular outputs for inspection. The workflow runs locally without a server or basemap service and does not modify the source datasets.
 
 **[Download the plugin from GitHub Releases](https://github.com/notgivingadam/HeapMetrics/releases)** · [Install from source](#method-2--install-from-repository-source-windows) · [Installation instructions](#2-installation-and-usage)
 
@@ -21,15 +21,16 @@ If the release asset is not yet available, use the source installation method be
 
 ## 1. Problem and solution
 
-Manually clipping elevation rasters and calculating surface volumes for multiple heaps is repetitive and can introduce inconsistent masks, units or aggregation rules. HeapMetrics brings validation, calculation, visualization, quality control and export into one workflow. It accepts existing polygon features or manually drawn boundaries, and calculates aggregate volumes over their geometric union to avoid double counting overlapping sampled pixels.
+Manually clipping elevation rasters (DEMs) and calculating surface volumes for multiple heaps is repetitive and can produce inconsistent masks and volume measurements. HeapMetrics brings validation, calculation, visualization, quality control and export into one workflow. It accepts existing polygon features or manually drawn boundaries as input, and calculates heap-wise volumes as well as the aggregate Cut, Fill and Net volumes. 
 
 ### Features
 
-- Process all heaps or selected features; select boundaries directly on the map or draw new polygons.
-- Inspect cut, fill, net volume, footprint, valid raster area, elevation statistics and coverage.
-- Generate a masked signed elevation-difference GeoTIFF and a styled GeoPackage of per-heap results.
+- Process all heaps or selected features - user can select boundaries directly on the map or draw new polygons.
+- Inspect Cut, Fill, Net volume, heap polygons, valid raster area, elevation statistics and coverage.
+- Generate a clipped (masked), signed elevation-difference GeoTIFF and a styled GeoPackage for per-heap results.
 - Review individual elevation profiles, comparison charts and detailed processing logs.
-- Export CSV, JSON, GeoTIFF, GeoPackage, HTML and PDF; change display units without changing internal SI measurements.
+- Export CSV, JSON, GeoTIFF, GeoPackage, HTML and PDF.
+- Change display units without changing internal SI measurements.
 
 ## 2. Installation and usage
 
